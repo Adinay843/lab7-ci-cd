@@ -1,0 +1,27 @@
+
+name: Lab 7 CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run application
+        run: python app.py
+
+      - name: Test application
+        run: python -c "from app import hello; assert hello() == 'Hello from CI/CD Lab 7!'"
